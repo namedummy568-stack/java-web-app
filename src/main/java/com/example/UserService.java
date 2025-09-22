@@ -28,6 +28,10 @@ public class UserService {
             System.out.println("Username " + username + " already exists.");
             return false;
         }
+        if (roleIdStr == null || roleIdStr.trim().isEmpty()) {
+            System.err.println("Role ID cannot be null or empty.");
+            return false;
+        }
         try {
             // Data conversion from String to int
             int roleId = Integer.parseInt(roleIdStr);
@@ -60,7 +64,8 @@ public class UserService {
                     }
                 }
             } catch (NumberFormatException e) {
-                System.err.println("Invalid user ID format (String): " + id);
+                System.err.println("Invalid user ID format (String): " + id + ". Must be a valid integer.");
+                return null; // Return null for invalid ID format
             }
         }
         return null;
